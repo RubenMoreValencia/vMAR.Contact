@@ -1,0 +1,43 @@
+# CONTACT-H01 dependency and composition record
+# The input values are provider-neutral C structs. H01 has no linked package dependency.
+
+build_dependencies=none
+runtime_dependencies=libc,libm
+
+# Planned/provider relationships from Plan Maestro D05 and DEH section 11.
+optional_geometry_provider=vMAR.GeoAlgSpa
+geometry_consumed_contract=signed_gap_m,contact_basis,relative_point_kinematics
+contact_owned_primitive_geometry=sphere_sphere,sphere_plane
+geometry_published_baseline=1.0.0
+geometry_published_commit=1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804
+geometry_attached_candidate=1.1.0
+geometry_candidate_head=9878495abdc870ff5e5b2cc1cba884a967524706
+geometry_candidate_pin_note=1.1.0 has local acceptance evidence but no exact release/tag; its lock remains NumAlg 1.2.0
+
+optimization_provider=vMAR.Opt
+optimization_provider_candidate=0.1.0
+optimization_provider_head=54ebbf9abd595889d16fd2b2c8ea7742b92748c6
+optimization_provider_acceptance=OPT-H01 locally accepted per attached docs; no release or tag
+optimization_provider_candidate_pin=NumAlg 1.3.0 candidate, commit 3f358526315363b17569ae3a00ba37a810f92695
+optimization_use_in_contact_h01=not linked; OPT-H01 solves differentiable objectives with box bounds, not a Coulomb-cone complementarity problem
+
+mechanics_composition=vMAR.DinDifMBody
+mechanics_data_contract=relative contact-point velocity and effective inverse masses supplied by consumer
+mechanics_attached_candidate=1.1.0
+mechanics_attached_head=4dbb4ee3deb527c42aaaa7531df1def4d53693d3
+mechanics_acceptance=1.1.0 C23/R results reported; Python and final consolidation pending in attached docs
+
+kinematics_composition=vMAR.CinEstArt
+kinematics_attached_candidate=1.2.0
+kinematics_attached_head=98b84b5c3b05b31444662ef6b37b267395c1b116
+kinematics_use_in_contact_h01=not linked; its prepared kinematics is upstream of contact-point data
+
+hybrid_events=vMAR.Hybrid
+hybrid_attached_candidate=0.1.0
+hybrid_attached_head=b3ee0bc555e9d5304fe50f42b21b1d0a74d2ce23
+hybrid_acceptance=H01 locally accepted per attached docs; source vMAR 0.2.0 has no verifiable Git commit
+hybrid_use_in_contact_h01=not linked; Hybrid may orchestrate event timing in a composed application
+
+numalg_direct_dependency=none
+numalg_note=No general matrix solver is used by CONTACT-H01. The current candidate NumAlg 1.3.0 is preserved for consumers that need it; Contact does not alter or repin it.
+compatibility_policy=no provider pin substitution, no auto-update, no changes to provider repositories

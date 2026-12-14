@@ -1,0 +1,5 @@
+# Resultados preliminares del espacio de trabajo
+
+Fecha: 14-12-2026. Entorno Linux x86_64, GCC 14.2.0. El contrato C se compiló directamente en modo C23 estricto y pasó 65 checks, incluidos los casos geométricos esfera–esfera/esfera–plano, fuerza compliant, impacto, fricción, energía y errores atómicos. El mismo ejecutable pasó bajo AddressSanitizer y UndefinedBehaviorSanitizer con 65 checks usando `ASAN_OPTIONS=detect_leaks=0`. LeakSanitizer no se ejecutó por la limitación `ptrace` del contenedor; esto no se interpreta como una prueba de ausencia de fugas. Una biblioteca compartida generada directamente por GCC y un consumidor C enlazado también pasaron: `installed Contact consumer PASS; gap=0.5, Fn=12, jn=6, deltaE=-3.625`.
+
+En este entorno Linux no se ejecutaron CMake/CTest, instalación CMake, consumidor instalado macOS, AppleClang ni el oráculo R. Las salidas posteriores de macOS y RStudio se registran por separado en `docs/RESULTADOS_CONTACT_H01_MACOS.md`. La aceptación de CONTACT-H01 en esa máquina se limita a las puertas enumeradas; no constituye publicación ni cierre completo de MP-F7.

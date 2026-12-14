@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite la versión pública de vMAR.Contact que haya utilizado e identifique la revisión correspondiente."
+title: "vMAR.Contact"
+type: software
+authors:
+  - family-names: "More Valencia"
+    given-names: "Rubén Alexander"
+    affiliation: "Universidad Nacional de Piura"
+version: "0.1.0"
+license: MIT

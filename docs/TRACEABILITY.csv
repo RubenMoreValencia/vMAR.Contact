@@ -1,0 +1,12 @@
+requirement,formal_source,implementation,evidence,state
+CON-H01-01,Plan Maestro D05/D07 proximity responsibility,sphere-sphere and sphere-plane signed distance plus contact frame,src/contact.c; tests/test_contact.c,65 C contract checks
+CON-H01-02,Plan Maestro Contact point-contact laws,unilateral Kelvin-Voigt normal penalty,src/contact.c; tests/test_contact.c,65 C contract checks
+CON-H01-03,DEH section 11 friction and balance,regularized Coulomb tangential force and dissipation,src/contact.c; reference/run_in_RStudio_CONTACT_H01.R,65 C checks; macOS consumer; R oracle PASS
+CON-H01-04,Plan Maestro MP-F7 impulses and complementarity,Newton normal restitution impulse,src/contact.c; tests/test_contact.c,65 C contract checks
+CON-H01-05,DEH section 11 friction/complementarity,maximum-dissipation projection to Coulomb disk,src/contact.c; tests/test_contact.c,65 C contract checks
+CON-H01-06,DEH section 11 balance,kinetic energy before/after and law residuals,src/contact.c; docs/ORACLES.md,analytic fixtures
+CON-H01-07,CT01-CT14 error and atomicity contracts,finite/range/alias/penetration validation,src/contact.c; tests/test_contact.c,65 C contract checks
+CON-H01-08,Plan Maestro G3 installed consumer,CMake package and external consumer,examples/installed_consumer,macOS CMake install and consumer PASS
+CON-H01-09,DEH RG-02/RG-04 provider boundaries,contract-based provider inputs without integration or broad collision solver,docs/ARQUITECTURA_ECOSISTEMA.md,implemented
+CON-H01-MACOS,Plan Maestro G0-G4,Release sanitizer install consumer symbols,scripts/validate_macos.sh,investigator Mac native gates PASS
+CON-H01-R,Plan Maestro G2,independent base-R numerical oracle,reference/run_in_RStudio_CONTACT_H01.R,RStudio oracle PASS
